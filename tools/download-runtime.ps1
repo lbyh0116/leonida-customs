@@ -1,5 +1,5 @@
 function Get-VerifiedRuntimeArchive {
-    param([string]$Name, [string]$Url, [string]$Archive, [string]$Sha256)
+    param([string]$Name, [string]$Url, [string]$Archive, [string]$Sha256, [switch]$Offline)
 
     $partial = "$Archive.part"
     $lock = [IO.File]::Open("$Archive.lock", 'OpenOrCreate', 'Write', 'None')
@@ -9,8 +9,15 @@ function Get-VerifiedRuntimeArchive {
                 Write-Host "Using verified $Name archive."
                 return
             }
+            if ($Offline) {
+                throw "$Name archive failed SHA-256 verification. Replace $Archive with the official ZIP from $Url."
+            }
             Write-Warning "The cached $Name archive failed SHA-256 verification. Downloading a fresh copy."
             Remove-Item -LiteralPath $Archive
+        }
+
+        if ($Offline) {
+            throw "Missing $Name archive. Download $Url and save the ZIP as $Archive."
         }
 
         $options = @('--fail', '--location', '--show-error', '--progress-bar',

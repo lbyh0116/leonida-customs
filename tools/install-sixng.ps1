@@ -1,3 +1,5 @@
+param([switch]$Offline)
+
 $ErrorActionPreference = 'Stop'
 $Version = '0.11.0'
 $Name = "SixNG-v$Version-windows-x64"
@@ -18,7 +20,7 @@ $env:TEMP = $WorkDirectory
 $env:TMP = $WorkDirectory
 . (Join-Path $ToolDirectory 'download-runtime.ps1')
 $Zip = Join-Path $WorkDirectory "$Name.zip"
-Get-VerifiedRuntimeArchive -Name SixNG -Url $Url -Archive $Zip -Sha256 $Sha256
+Get-VerifiedRuntimeArchive -Name SixNG -Url $Url -Archive $Zip -Sha256 $Sha256 -Offline:$Offline
 tar.exe -xf $Zip -C $ToolDirectory
 if ($LASTEXITCODE -ne 0 -or !(Test-Path -LiteralPath $Exe -PathType Leaf)) {
     throw 'Could not extract the SixNG release.'

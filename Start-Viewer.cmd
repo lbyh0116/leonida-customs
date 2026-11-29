@@ -14,10 +14,21 @@ if defined SIXNG_EXE if exist "%SIXNG_EXE%" goto launch
 if exist "%VIEWER_ROOT%tools\SixNG-v0.11.0-windows-x64\sixng.exe" goto launch
 
 :install
-echo Installing Godot and SixNG from their official releases. Internet access is needed for this first launch.
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%VIEWER_ROOT%Install-ViewerRuntime.ps1"
+set "VIEWER_INSTALL_MODE="
+if defined LEONIDA_OFFLINE_RUNTIME (
+    set "VIEWER_INSTALL_MODE=-Offline"
+    echo Installing Godot and SixNG from local ZIPs in the work folder.
+) else (
+    echo Installing Godot and SixNG from their official releases. Internet access is needed for this first launch.
+)
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%VIEWER_ROOT%Install-ViewerRuntime.ps1" %VIEWER_INSTALL_MODE%
 if errorlevel 1 (
-    echo Runtime setup did not complete. Check the message above, then rerun Start-Viewer.cmd to resume.
+    if defined LEONIDA_OFFLINE_RUNTIME (
+        echo Runtime setup did not complete. Check the message above and see Offline setup in README.md.
+    ) else (
+        echo Runtime setup did not complete. Rerun Start-Viewer.cmd to resume.
+        echo Or see Offline setup in README.md and run Start-Viewer-Offline.cmd.
+    )
     pause
     exit /b 1
 )

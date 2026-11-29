@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/WinUI-3-6550db?style=flat-square" alt="WinUI 3">
   <img src="https://img.shields.io/badge/Languages-2-0f9d92?style=flat-square" alt="支持两种语言">
 </p>
-<p align="center"><a href="https://github.com/lbyh0116/leonida-customs/releases/latest"><strong>↓ 下载 Windows 版</strong></a> &nbsp; · &nbsp; <a href="https://github.com/lbyh0116/leonida-customs/issues">反馈问题</a></p>
+<p align="center"><a href="https://github.com/lbyh0116/leonida-customs/releases/latest"><strong>↓ 下载 Windows 版</strong></a> &nbsp; · &nbsp; <a href="#离线安装">离线安装</a> &nbsp; · &nbsp; <a href="https://github.com/lbyh0116/leonida-customs/issues">反馈问题</a></p>
 
 ---
 
@@ -27,7 +27,18 @@
 
 在「设置 → 界面语言」选择简体中文或 English，再点击「应用语言」。索引、缓存、设置和日志保存在便携目录的 `work` 文件夹。
 
-首次下载遇到断线时，重新运行启动脚本即可尝试续传。也可在网络稳定的设备上下载 [Godot ZIP](https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_win64.exe.zip) 和 [SixNG ZIP](https://github.com/holdmysocks/SixNG/releases/download/v0.11.0/SixNG-v0.11.0-windows-x64.zip)，保留原文件名，放入软件目录的 `work` 文件夹，再运行启动脚本校验并安装。
+首次下载中断后，可重新运行 `Start-Viewer.cmd` 尝试续传。
+
+## 离线安装
+
+在可以访问 GitHub 的设备上下载下面两个官方 ZIP。保留原文件名，把它们放到 Leonida Customs 目录下的 `work` 文件夹。若没有这个文件夹，手动新建即可。把 ZIP 原样放进去，安装器会校验 SHA-256 并解包。
+
+| 依赖 | 官方 ZIP |
+| --- | --- |
+| Godot 4.7.2 | [Godot_v4.7.2-stable_win64.exe.zip](https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_win64.exe.zip) |
+| SixNG 0.11.0 | [SixNG-v0.11.0-windows-x64.zip](https://github.com/holdmysocks/SixNG/releases/download/v0.11.0/SixNG-v0.11.0-windows-x64.zip) |
+
+运行 `Start-Viewer-Offline.cmd` 只使用本地 ZIP。使用 v0.2.1 便携包时，放好两个 ZIP 后运行包内的 `Start-Viewer.cmd`，它会优先使用已校验的本地文件。
 
 ## 车库与摄影棚
 

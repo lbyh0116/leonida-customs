@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/WinUI-3-6550db?style=flat-square" alt="WinUI 3">
   <img src="https://img.shields.io/badge/Languages-2-0f9d92?style=flat-square" alt="Two languages">
 </p>
-<p align="center"><a href="https://github.com/lbyh0116/leonida-customs/releases/latest"><strong>↓ Download for Windows</strong></a> &nbsp; · &nbsp; <a href="https://github.com/lbyh0116/leonida-customs/issues">Report an issue</a></p>
+<p align="center"><a href="https://github.com/lbyh0116/leonida-customs/releases/latest"><strong>↓ Download for Windows</strong></a> &nbsp; · &nbsp; <a href="#offline-setup">Offline setup</a> &nbsp; · &nbsp; <a href="https://github.com/lbyh0116/leonida-customs/issues">Report an issue</a></p>
 
 ---
 
@@ -27,7 +27,18 @@ Requires Windows 10 version 2004 (build 19041) or later and a Vulkan-capable GPU
 
 To switch languages, open **Settings → Display language**, select English or 简体中文, and choose **Apply language**. Indexes, caches, settings, and logs are stored in the portable folder under `work`.
 
-If the first download stops, run the launcher again to resume. You can also download the [Godot ZIP](https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_win64.exe.zip) and [SixNG ZIP](https://github.com/holdmysocks/SixNG/releases/download/v0.11.0/SixNG-v0.11.0-windows-x64.zip) on a stable connection. Keep the original filenames, place the ZIPs in the app's `work` folder, then run the launcher to verify and install them.
+If the first download stops, run `Start-Viewer.cmd` again to resume.
+
+## Offline setup
+
+Download both official ZIPs on a device that can reach GitHub. Keep their original filenames and put the ZIPs in the Leonida Customs `work` folder. Create the folder if needed. The installer verifies the SHA-256 hashes and extracts the ZIPs.
+
+| Runtime | Official ZIP |
+| --- | --- |
+| Godot 4.7.2 | [Godot_v4.7.2-stable_win64.exe.zip](https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_win64.exe.zip) |
+| SixNG 0.11.0 | [SixNG-v0.11.0-windows-x64.zip](https://github.com/holdmysocks/SixNG/releases/download/v0.11.0/SixNG-v0.11.0-windows-x64.zip) |
+
+Use `Start-Viewer-Offline.cmd` to install from local ZIPs only. With the v0.2.1 portable release, place both ZIPs as described above and run the bundled `Start-Viewer.cmd`. It uses verified local ZIPs first.
 
 ## Garage and studio
 
