@@ -54,6 +54,27 @@ public sealed partial class MainWindow
         }
     }
 
+    private void OpenUpdater(object sender, RoutedEventArgs args)
+    {
+        if (projectFolder is not { } root || !File.Exists(Path.Combine(root, "update-manifest.json")))
+        {
+            Report(T("模块更新适用于便携发行版。"), error: true);
+            return;
+        }
+        try
+        {
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(Path.Combine(root, "Update-Viewer.cmd"))
+            {
+                WorkingDirectory = root,
+                UseShellExecute = true
+            })?.Dispose();
+        }
+        catch (System.ComponentModel.Win32Exception)
+        {
+            Report(T("无法打开更新器。"), error: true);
+        }
+    }
+
     private async void OpenHelp(object sender, RoutedEventArgs args)
     {
         var version = typeof(MainWindow).Assembly.GetName().Version?.ToString(3) ?? T("开发版");

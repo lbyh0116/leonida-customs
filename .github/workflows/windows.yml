@@ -3,6 +3,7 @@ name: Windows build
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
 
@@ -25,3 +26,45 @@ jobs:
           name: Leonida-Customs-windows-x64
           path: work/dist/*
           if-no-files-found: error
+
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Verify and publish release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo="$GITHUB_REPOSITORY"
+          tag="$GITHUB_REF_NAME"
+          gh run download "$GITHUB_RUN_ID" --repo "$repo" --name Leonida-Customs-windows-x64 --dir package
+          cd package
+          version=$(jq -er '.version' update-manifest.json)
+          test "$tag" = "v$version"
+          zip="Leonida-Customs-$version-windows-x64.zip"
+          sha256sum -c "$zip.sha256"
+          mapfile -t modules < <(jq -r '.modules[].asset' update-manifest.json)
+          test "${#modules[@]}" = 2
+          for name in "${modules[@]}"; do
+            expected=$(jq -er --arg name "$name" '.modules[] | select(.asset == $name).sha256' update-manifest.json)
+            printf '%s  %s\n' "$expected" "$name" | sha256sum -c
+          done
+          if ! gh release view "$tag" --repo "$repo" >/dev/null; then
+            gh release create "$tag" --repo "$repo" --draft --verify-tag --generate-notes --title "Leonida Customs $tag"
+          fi
+          test "$(gh release view "$tag" --repo "$repo" --json isDraft --jq .isDraft)" = true
+          files=("$zip" "$zip.sha256" update-manifest.json "${modules[@]}")
+          gh release upload "$tag" "${files[@]}" --repo "$repo" --clobber
+          release_id=$(gh api "repos/$repo/releases" --jq ".[] | select(.tag_name == \"$tag\").id")
+          for file in "${files[@]}"; do
+            digest=$(sha256sum "$file" | cut -d ' ' -f 1)
+            remote=$(gh api "repos/$repo/releases/$release_id/assets" --jq ".[] | select(.name == \"$file\" and .state == \"uploaded\").digest")
+            test "$remote" = "sha256:$digest"
+          done
+          gh api --method PATCH "repos/$repo/releases/$release_id" -F draft=false -f make_latest=true --jq .html_url

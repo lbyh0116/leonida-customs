@@ -16,18 +16,22 @@
 
 ## 下载与运行
 
-最新正式版为 **v0.2.1 · Windows x64 便携版**。
+最新正式版为 **v0.2.2 · Windows x64 便携版**。
 
-1. 下载 [Leonida-Customs-0.2.1-windows-x64.zip](https://github.com/lbyh0116/leonida-customs/releases/download/v0.2.1/Leonida-Customs-0.2.1-windows-x64.zip)，完整解压到空间充足的磁盘。
+1. 下载 [Leonida-Customs-0.2.2-windows-x64.zip](https://github.com/lbyh0116/leonida-customs/releases/download/v0.2.2/Leonida-Customs-0.2.2-windows-x64.zip)，完整解压到空间充足的磁盘。
 2. 运行 `Start-Viewer.cmd`。首次启动会联网下载并校验 Godot 和 SixNG，之后可离线使用。
 3. 点击「打开游戏目录」，选择自己 Xbox 版游戏副本中包含 `levels.rpf`、`packs.rpf` 和 `data.rpf` 的文件夹。首次建立索引可能需要几分钟。
 4. 在左侧载具库选择车型。预览加载后，可在右侧选择原厂配置、试装配件或调整车漆。
 
-需要 Windows 10 2004（内部版本 19041）或更高版本，以及支持 Vulkan 的显卡和驱动。已验证的游戏版本为 Xbox Series 1.0.2.1。软件只读访问玩家提供的资源，发行包不含游戏文件。
+需要 Windows 10 2004（内部版本 19041）或更高版本，以及支持 Vulkan 的显卡和驱动。已验证的游戏版本为 Xbox Series 1.0.2.2。软件只读访问玩家提供的资源，发行包不含游戏文件。
 
 在「设置 → 界面语言」选择简体中文或 English，再点击「应用语言」。索引、缓存、设置和日志保存在便携目录的 `work` 文件夹。
 
 首次下载中断后，可重新运行 `Start-Viewer.cmd` 尝试续传。
+
+## 软件更新
+
+从 v0.2.2 起，在便携版的「设置 → 检查更新」中可查看新版并按提示安装。更新器只下载有变化的模块，保留游戏路径、设置、索引和已安装的 Godot、SixNG。也可以在便携目录直接运行 `Update-Viewer.cmd`。
 
 ## 离线安装
 

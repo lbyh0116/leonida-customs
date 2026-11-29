@@ -33,6 +33,9 @@ internal static class UiText
     private static readonly Dictionary<string, string> Translations = new()
     {
         ["返回"] = "Back",
+        ["检查更新"] = "Check for updates",
+        ["模块更新适用于便携发行版。"] = "Modular updates are available in the portable release.",
+        ["无法打开更新器。"] = "Could not open the updater.",
         ["可预览标牌模型。车身贴花和文字暂不显示。"] = "Sign meshes can be previewed. Body decals and lettering are not displayed yet.",
         ["等待连接本地游戏目录"] = "Waiting for a local game folder",
         ["打开游戏目录"] = "Open game folder",

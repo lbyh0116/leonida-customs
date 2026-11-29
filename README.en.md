@@ -16,18 +16,22 @@
 
 ## Download and run
 
-Latest release — **v0.2.1 · Windows x64 portable**.
+Latest release — **v0.2.2 · Windows x64 portable**.
 
-1. Download [Leonida-Customs-0.2.1-windows-x64.zip](https://github.com/lbyh0116/leonida-customs/releases/download/v0.2.1/Leonida-Customs-0.2.1-windows-x64.zip) and extract the entire archive to a drive with room for the preview cache.
+1. Download [Leonida-Customs-0.2.2-windows-x64.zip](https://github.com/lbyh0116/leonida-customs/releases/download/v0.2.2/Leonida-Customs-0.2.2-windows-x64.zip) and extract the entire archive to a drive with room for the preview cache.
 2. Run `Start-Viewer.cmd`. The first launch downloads and verifies Godot and SixNG. Later sessions can run offline.
 3. Select **Open game folder** and choose the folder in your Xbox game copy containing `levels.rpf`, `packs.rpf`, and `data.rpf`. The first scan can take a few minutes.
 4. Choose a model in the vehicle library on the left. Once the preview loads, use the panel on the right to select a stock configuration, try parts, or change the paint.
 
-Requires Windows 10 version 2004 (build 19041) or later and a Vulkan-capable GPU and driver. Tested with Xbox Series game version 1.0.2.1. The viewer reads your own assets locally. The download contains no game files.
+Requires Windows 10 version 2004 (build 19041) or later and a Vulkan-capable GPU and driver. Tested with Xbox Series game version 1.0.2.2. The viewer reads your own assets locally. The download contains no game files.
 
 To switch languages, open **Settings → Display language**, select English or 简体中文, and choose **Apply language**. Indexes, caches, settings, and logs are stored in the portable folder under `work`.
 
 If the first download stops, run `Start-Viewer.cmd` again to resume.
+
+## Updating
+
+Starting with v0.2.2, open **Settings → Check for updates** and follow the prompts. The updater only downloads changed modules and keeps your game path, settings, indexes, Godot, and SixNG. You can also run `Update-Viewer.cmd` from the portable folder.
 
 ## Offline setup
 

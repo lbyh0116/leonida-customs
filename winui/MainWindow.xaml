@@ -229,6 +229,7 @@
                         </ComboBox>
                         <Button x:Name="ApplyLanguage" Content="{x:Bind TextFor('应用语言')}" Click="ApplyLanguageClicked"
                                 Visibility="Collapsed" HorizontalAlignment="Stretch" />
+                        <Button Content="{x:Bind TextFor('检查更新')}" Click="OpenUpdater" />
                         <ComboBox x:Name="ThemeChoice" Header="{x:Bind TextFor('界面主题')}" HorizontalAlignment="Stretch" SelectionChanged="AppearanceChanged">
                             <ComboBoxItem Content="{x:Bind TextFor('跟随系统')}" />
                             <ComboBoxItem Content="{x:Bind TextFor('浅色')}" />
