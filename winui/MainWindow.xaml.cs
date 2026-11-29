@@ -569,8 +569,16 @@ public sealed partial class MainWindow : Window
         PartsNote.Text = parts.Count > 0 ? T("选中配件后自动应用到预览。") : T("未找到有可解析模型的配件。");
         foreach (var group in parts.GroupBy(part => part.Slot))
         {
-            var slot = PartLabels.Slot(group.First().SlotName, group.Key);
+            var slotName = group.First().SlotName;
+            var slot = PartLabels.Slot(slotName, group.Key);
             PartsPanel.Children.Add(new TextBlock { Text = slot, FontSize = 12 });
+            if (slotName == "livery")
+                PartsPanel.Children.Add(new TextBlock
+                {
+                    Text = T("可预览标牌模型。车身贴花和文字暂不显示。"),
+                    FontSize = 12,
+                    TextWrapping = TextWrapping.Wrap
+                });
             var combo = new PartPicker { HorizontalAlignment = HorizontalAlignment.Stretch };
             var options = group.Select((part, index) => (Part: part, Title: PartLabels.Option(slot, part.Label, index + 1))).ToArray();
             var stock = options.FirstOrDefault(option => option.Part.StockConfigs?.Contains(config) == true);

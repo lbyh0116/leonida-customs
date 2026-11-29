@@ -11,6 +11,11 @@ const HASH_PATTERN := "^[0-9a-f]{8}$"
 const MODEL_PATTERN := "^[a-z0-9_]{1,80}$"
 const UNSET_PAINT := "#ff00ff"
 const NEUTRAL_PAINT := "#d7d7d7"
+# These stock parts select the police interior on the shared civilian body.
+const PATROL_PARTS := {
+	"lowline": ["7eb55dba", "fd9bdb81"],
+	"montagne": ["7d00ed42"]
+}
 
 var workspace: String
 var decoder: String
@@ -21,6 +26,7 @@ var vehicles: Dictionary = {}
 var unnamed := 0
 var _parts: Dictionary = {}
 var _stock: Dictionary = {}
+var _patrol_variants: Dictionary = {}
 var _wheel_record: Dictionary = {}
 var _rhino_mounts: Array = []
 var _pid := 0
@@ -124,6 +130,7 @@ func load_source(path: String) -> Dictionary:
 	var progress_cards: Dictionary = details.get("cardsV2", {})
 	var records: Dictionary = {}
 	var stock: Dictionary = {}
+	var patrol_variants: Dictionary = {}
 	var unresolved := 0
 	for record: Dictionary in catalog.vehicles:
 		if not matches_pattern(record.get("model"), MODEL_PATTERN):
@@ -171,6 +178,31 @@ func load_source(path: String) -> Dictionary:
 		for field in ["gears", "roadRating", "dirtRating"]:
 			if records[record.model].has(field):
 				records[record.model][field] = int(records[record.model][field])
+	for base_model: String in PATROL_PARTS:
+		if not records.has(base_model):
+			continue
+		var base: Dictionary = records[base_model]
+		var indices: Array[int] = []
+		var configurations: Array = []
+		var stock_parts: Array = []
+		for index in stock[base_model].size():
+			var parts_for_config: Dictionary = stock[base_model][index]
+			if PATROL_PARTS[base_model].any(func(part: String) -> bool: return parts_for_config.has(part)):
+				indices.append(index)
+				configurations.append(base.configurations[index])
+				stock_parts.append(stock[base_model][index])
+		var variant_id := base_model + "_patrol"
+		if indices.is_empty() or records.has(variant_id):
+			continue
+		var variant := base.duplicate()
+		variant.merge({
+			"id": variant_id, "name": base.name + "（警用配置）",
+			"englishName": base.englishName + " (Patrol configuration)",
+			"category": "应急车辆", "configurations": configurations
+		}, true)
+		records[variant_id] = variant
+		stock[variant_id] = stock_parts
+		patrol_variants[variant_id] = {"base": base_model, "indices": indices}
 	if records.is_empty():
 		return _error("目录中没有已恢复模型名称的载具。")
 	_write_dictionary(marker_path, {"stamp": signature})
@@ -182,6 +214,7 @@ func load_source(path: String) -> Dictionary:
 	unnamed = unresolved
 	_parts.clear()
 	_stock = stock
+	_patrol_variants = patrol_variants
 	_wheel_record = {}
 	_rhino_mounts = []
 	return {"ok": true}
@@ -192,7 +225,8 @@ func list_parts(model: String) -> Dictionary:
 		return _error("本地目录中找不到该车型。")
 	if _parts.has(model):
 		return {"ok": true, "parts": _parts[model]}
-	var list := await _run(game, source_dir, ["vehicle", model, "--list-parts", "--data", _catalog()])
+	var base_model: String = _patrol_variants.get(model, {}).get("base", model)
+	var list := await _run(game, source_dir, ["vehicle", base_model, "--list-parts", "--data", _catalog()])
 	if not list.get("ok", false):
 		return list
 	var available: Array[Dictionary] = []
@@ -252,11 +286,14 @@ func preview(model: String, config: int, selection: Array) -> Dictionary:
 					wheel_warnings.append("当前解码器无法单独预览这个车轴的 %s，该选项未应用。" % wheel_model)
 			else:
 				wheel_choices["rim_" if wheel_model.begins_with("rim_") else "tyre_"] = wheel_model
+	var patrol: Dictionary = _patrol_variants.get(model, {})
+	var base_model: String = patrol.get("base", model)
+	var source_config: int = config if patrol.is_empty() else patrol.indices[config]
 	var picks := selection.duplicate()
 	picks.sort()
 	regular_picks.sort()
 	var cache_version := "warnings-v1" if wheel_choices.is_empty() and wheel_warnings.is_empty() else "wheels-v1"
-	var key := JSON.stringify([stamp, cache_version, model, config, picks]).sha256_text().left(24)
+	var key := JSON.stringify([stamp, cache_version, base_model, source_config, picks]).sha256_text().left(24)
 	var folder := source_dir.path_join("models").path_join(key)
 	var path := folder.path_join("vehicle.glb")
 	var info_path := folder.path_join("preview.json")
@@ -267,12 +304,12 @@ func preview(model: String, config: int, selection: Array) -> Dictionary:
 	if DirAccess.make_dir_recursive_absolute(folder) != OK:
 		return _error("无法创建预览缓存目录。")
 	var building := folder.path_join("vehicle-%s.glb" % OS.get_process_id())
-	var args := ["vehicle", model, "--config", str(config), "--data", _catalog(), "--out", building, "--tex", "png"]
+	var args := ["vehicle", base_model, "--config", str(source_config), "--data", _catalog(), "--out", building, "--tex", "png"]
 	if not regular_picks.is_empty():
 		args.append_array(["--with", ",".join(regular_picks)])
 	var result: Dictionary
 	if not wheel_choices.is_empty():
-		result = await _export_wheels(model, config, wheel_choices, building, regular_picks)
+		result = await _export_wheels(base_model, source_config, wheel_choices, building, regular_picks)
 		if not result.get("ok", false):
 			wheel_warnings.append("无法装配完整轮组，已保留选定原厂配置的轮毂和轮胎。")
 	if result.is_empty() or not result.get("ok", false):
